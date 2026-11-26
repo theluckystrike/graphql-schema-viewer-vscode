@@ -1,0 +1,59 @@
+directive @auth(requires: Role = USER) on FIELD_DEFINITION | OBJECT
+
+"""User access roles."""
+enum Role {
+  ADMIN
+  USER
+}
+
+"""Common node interface with global identifier."""
+interface Node {
+  id: ID!
+}
+
+"""Customer account in the store."""
+type User implements Node {
+  id: ID!
+  email: String!
+  username: String @deprecated(reason: "Use email instead.")
+  orders(limit: Int = 10): [Order!]!
+}
+
+"""Fulfillment order."""
+type Order implements Node {
+  id: ID
+  totalCents: Int!
+  buyer: User!
+  items: [LineItem!]!
+  legacyRef: String @deprecated
+}
+
+type LineItem {
+  sku: String!
+  quantity: Int!
+}
+
+union SearchResult = User | Order
+
+input CreateOrderInput {
+  buyerId: ID!
+  skus: [String!]!
+}
+
+type UnusedDraft {
+  note: String
+}
+
+type Query {
+  user(id: ID!): User @auth(requires: USER)
+  order(id: ID!): Order
+  search(term: String!): [SearchResult!]!
+}
+
+type Mutation {
+  createOrder(input: CreateOrderInput!): Order! @auth(requires: USER)
+}
+
+type Subscription {
+  orderUpdated(orderId: ID!): Order!
+}

@@ -1,0 +1,317 @@
+{
+  "name": "zovo-graphql-schema-viewer",
+  "displayName": "GraphQL Schema & ERD Viewer",
+  "description": "Open GraphQL SDL files in VS Code: offline type and operation explorer, relationship ERD table, directives, deprecations and schema lint.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#1E1B4B",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/graphql-schema-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/graphql-schema-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/graphql-schema-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "graphql",
+    "gql",
+    "schema",
+    "sdl",
+    "erd",
+    "api",
+    "diagram",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-graphql.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-graphql.viewer",
+        "displayName": "GraphQL Schema & ERD Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.graphql"
+          },
+          {
+            "filenamePattern": "*.gql"
+          },
+          {
+            "filenamePattern": "*.graphqls"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoGql.openWith",
+        "title": "Open in GraphQL Schema & ERD Viewer",
+        "category": "GraphQL Schema & ERD Viewer",
+        "icon": "$(symbol-interface)"
+      },
+      {
+        "command": "zovoGql.openSample",
+        "title": "Open the Sample GraphQL Schema",
+        "category": "GraphQL Schema & ERD Viewer"
+      },
+      {
+        "command": "zovoGql.openWalkthrough",
+        "title": "Get Started",
+        "category": "GraphQL Schema & ERD Viewer"
+      },
+      {
+        "command": "zovoGql.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "GraphQL Schema & ERD Viewer"
+      },
+      {
+        "command": "zovoGql.supportDeveloper",
+        "title": "Support the developer",
+        "category": "GraphQL Schema & ERD Viewer"
+      },
+      {
+        "command": "zovoGql.auditSchema",
+        "title": "Audit GraphQL schema health and risks (Pro, 1 free try)",
+        "category": "GraphQL Schema & ERD Viewer"
+      },
+      {
+        "command": "zovoGql.diffSchemas",
+        "title": "Compare two GraphQL schemas for breaking changes (Pro, 1 free try)",
+        "category": "GraphQL Schema & ERD Viewer"
+      },
+      {
+        "command": "zovoGql.exportDocs",
+        "title": "Export GraphQL API docs to Markdown and CSV (Pro, 1 free try)",
+        "category": "GraphQL Schema & ERD Viewer"
+      },
+      {
+        "command": "zovoGql.zovoPro.auditSchema",
+        "title": "Zovo Pro: Audit GraphQL schema health and risks"
+      },
+      {
+        "command": "zovoGql.zovoPro.diffSchemas",
+        "title": "Zovo Pro: Compare two GraphQL schemas for breaking changes"
+      },
+      {
+        "command": "zovoGql.zovoPro.exportDocs",
+        "title": "Zovo Pro: Export GraphQL API docs to Markdown and CSV"
+      },
+      {
+        "command": "zovoGql.zovoTitle.auditSchema",
+        "title": "Zovo Pro: Audit GraphQL schema health and risks"
+      },
+      {
+        "command": "zovoGql.zovoTitle.diffSchemas",
+        "title": "Zovo Pro: Compare two GraphQL schemas for breaking changes"
+      },
+      {
+        "command": "zovoGql.zovoTitle.exportDocs",
+        "title": "Zovo Pro: Export GraphQL API docs to Markdown and CSV"
+      },
+      {
+        "command": "zovoGql.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGql.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGql.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGql.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGql.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGql.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGql.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoGql.zovoTitle.auditSchema",
+          "when": "activeCustomEditorId == 'zovo-graphql.viewer' && config.zovoGql.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoGql.zovoTitle.diffSchemas",
+          "when": "activeCustomEditorId == 'zovo-graphql.viewer' && config.zovoGql.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoGql.zovoTitle.exportDocs",
+          "when": "activeCustomEditorId == 'zovo-graphql.viewer' && config.zovoGql.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoGql.openWith",
+          "when": "resourceFilename =~ /\\.(graphql|gql|graphqls)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoGql.zovoPro.auditSchema",
+          "when": "resourceFilename =~ /\\.(graphql|gql|graphqls)$/i && !explorerResourceIsFolder && config.zovoGql.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoGql.zovoPro.diffSchemas",
+          "when": "resourceFilename =~ /\\.(graphql|gql|graphqls)$/i && !explorerResourceIsFolder && config.zovoGql.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoGql.zovoPro.exportDocs",
+          "when": "resourceFilename =~ /\\.(graphql|gql|graphqls)$/i && !explorerResourceIsFolder && config.zovoGql.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoGql.auditSchema",
+          "when": "config.zovoGql.showProTools"
+        },
+        {
+          "command": "zovoGql.diffSchemas",
+          "when": "config.zovoGql.showProTools"
+        },
+        {
+          "command": "zovoGql.exportDocs",
+          "when": "config.zovoGql.showProTools"
+        },
+        {
+          "command": "zovoGql.zovoPro.auditSchema",
+          "when": "false"
+        },
+        {
+          "command": "zovoGql.zovoPro.diffSchemas",
+          "when": "false"
+        },
+        {
+          "command": "zovoGql.zovoPro.exportDocs",
+          "when": "false"
+        },
+        {
+          "command": "zovoGql.zovoTitle.auditSchema",
+          "when": "false"
+        },
+        {
+          "command": "zovoGql.zovoTitle.diffSchemas",
+          "when": "false"
+        },
+        {
+          "command": "zovoGql.zovoTitle.exportDocs",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "GraphQL Schema & ERD Viewer",
+      "properties": {
+        "zovoGql.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in the GraphQL Schema & ERD Viewer."
+        },
+        "zovoGql.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Types shown on one page of the schema explorer table."
+        },
+        "zovoGql.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (schema health audit, breaking-change diff and API docs export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoGql.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 GraphQL schema files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoGql.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.gqlview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoGql.start",
+        "title": "Get started with the GraphQL Schema & ERD Viewer",
+        "description": "Inspect GraphQL SDL files in VS Code: offline type and operation explorer, relationship ERD table, directives, deprecations and schema lint.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a GraphQL schema",
+            "description": "Click any .graphql, .gql or .graphqls file in the Explorer, or run Open in GraphQL Schema & ERD Viewer on any open schema file.\n[Open the sample GraphQL schema](command:zovoGql.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A GraphQL schema open in the viewer showing types, Query/Mutation operations, ERD relationships, directives and lint checks."
+            },
+            "completionEvents": [
+              "onCommand:zovoGql.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
